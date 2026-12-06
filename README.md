@@ -1,7 +1,7 @@
 # The Impact of Combining Evasion Attacks on AI-Driven Intrusion Detection Systems in IoT Environments
 
 ## Project overview
-This graduation project investigates the robustness of machine-learning intrusion detection systems (IDS) in IoT environments. This repository contains the data preparation and baseline classification notebooks. The baseline provides a reference for interpreting the robustness experiments discussed in the project report.
+This graduation project investigates the robustness of machine-learning intrusion detection systems (IDS) in IoT environments. This repository contains data preparation, baseline classification, individual experiment and combined experiment notebooks. The baseline provides a reference for interpreting the robustness experiments discussed in the project report.
 
 ## Repository structure
 - `01_Preprocessing/GP2_rebuild_sample.ipynb` — dataset sampling and stratified train/test split.
@@ -10,6 +10,9 @@ This graduation project investigates the robustness of machine-learning intrusio
 - `02_Baseline_Models/GP2_model_SVM.ipynb` — Support Vector Machine.
 - `02_Baseline_Models/GP2_model_LR.ipynb` — Logistic Regression.
 - `02_Baseline_Models/GP2_model_NB.ipynb` — Gaussian Naive Bayes.
+
+- `03_Individual_Attacks/` — ten notebooks covering the five individual experiments for RF and SVM (FGSM, MIM, JSMA, HopSkipJump and ZOO).
+- `04_Combined_Attacks/` — `GP2_RF_combined_union.ipynb` and `GP2_SVM_combined_union.ipynb`.
 
 ## Environment and requirements
 Python 3 in Google Colab, Google Drive access, NumPy, pandas, scikit-learn and joblib. Colab normally provides these packages. If missing, install them in a notebook cell:
@@ -25,8 +28,11 @@ Python 3 in Google Colab, Google Drive access, NumPy, pandas, scikit-learn and j
 4. Open and run each baseline notebook using the generated sample and split files. Keep the same split for comparisons.
 5. Review the saved evaluation metrics and baseline results CSV.
 
+## Experimental workflow
+The individual and combined experiment notebooks are organized separately from baseline training. Their purpose is to support comparison of IDS robustness against the baseline using the evaluation measures described in the report. Consult the report for the experimental design and interpretation of results. Dependencies and execution of these additional notebooks have not been independently validated.
+
 ## Methodology and evaluation
 Data preparation establishes a consistent dataset and split. The baseline notebooks implement feature preprocessing, classifier training and evaluation using accuracy, precision, recall and F1-score. These measurements provide the reference for the robustness analysis in the report.
 
 ## Reproducibility and scope
-The original notebook contents and saved outputs are preserved. Package versions and fresh execution have not been independently verified. The repository covers baseline implementation; executable evasion experiments are not included. Consult the project report for the broader experimental methodology and findings.
+The original notebook contents and saved outputs are preserved. Package versions and fresh execution have not been independently verified. The repository includes baseline and experimental notebooks. End-to-end execution and agreement with the final report have not been independently verified. Consult the project report for the broader experimental methodology and findings.
