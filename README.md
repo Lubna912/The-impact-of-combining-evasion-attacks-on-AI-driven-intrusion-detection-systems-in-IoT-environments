@@ -33,35 +33,26 @@ This graduation project investigates the robustness of machine-learning intrusio
 
 ### Data Preparation
 
-[![GP2_rebuild_sample.ipynb](assets/card-prep.svg)](01_Preprocessing/GP2_rebuild_sample.ipynb)
+[![GP2_rebuild_sample.ipynb](assets/card-prep.svg)](01_Preprocessing/GP2_rebuild_sample.ipynb) [![Open in Colab](https://img.shields.io/badge/Colab-66518D?style=flat&logo=googlecolab)](https://colab.research.google.com/github/Lubna912/The-impact-of-combining-evasion-attacks-on-AI-driven-intrusion-detection-systems-in-IoT-environments/blob/main/01_Preprocessing/GP2_rebuild_sample.ipynb)
 
 ### Baseline models
 
-[![RF](assets/card-rf.svg)](02_Baseline_Models/GP2_model_RF.ipynb) [![DT](assets/card-dt.svg)](02_Baseline_Models/GP2_model_DT.ipynb)
+[![RF](assets/card-rf.svg)](02_Baseline_Models/GP2_model_RF.ipynb) [![Open in Colab](https://img.shields.io/badge/Colab-66518D?style=flat&logo=googlecolab)](https://colab.research.google.com/github/Lubna912/The-impact-of-combining-evasion-attacks-on-AI-driven-intrusion-detection-systems-in-IoT-environments/blob/main/02_Baseline_Models/GP2_model_RF.ipynb) [![DT](assets/card-dt.svg)](02_Baseline_Models/GP2_model_DT.ipynb) [![Open in Colab](https://img.shields.io/badge/Colab-66518D?style=flat&logo=googlecolab)](https://colab.research.google.com/github/Lubna912/The-impact-of-combining-evasion-attacks-on-AI-driven-intrusion-detection-systems-in-IoT-environments/blob/main/02_Baseline_Models/GP2_model_DT.ipynb)
 
-[![SVM](assets/card-svm.svg)](02_Baseline_Models/GP2_model_SVM.ipynb) [![LR](assets/card-lr.svg)](02_Baseline_Models/GP2_model_LR.ipynb)
+[![SVM](assets/card-svm.svg)](02_Baseline_Models/GP2_model_SVM.ipynb) [![Open in Colab](https://img.shields.io/badge/Colab-66518D?style=flat&logo=googlecolab)](https://colab.research.google.com/github/Lubna912/The-impact-of-combining-evasion-attacks-on-AI-driven-intrusion-detection-systems-in-IoT-environments/blob/main/02_Baseline_Models/GP2_model_SVM.ipynb) [![LR](assets/card-lr.svg)](02_Baseline_Models/GP2_model_LR.ipynb) [![Open in Colab](https://img.shields.io/badge/Colab-66518D?style=flat&logo=googlecolab)](https://colab.research.google.com/github/Lubna912/The-impact-of-combining-evasion-attacks-on-AI-driven-intrusion-detection-systems-in-IoT-environments/blob/main/02_Baseline_Models/GP2_model_LR.ipynb)
 
-[![NB](assets/card-nb.svg)](02_Baseline_Models/GP2_model_NB.ipynb)
+[![NB](assets/card-nb.svg)](02_Baseline_Models/GP2_model_NB.ipynb) [![Open in Colab](https://img.shields.io/badge/Colab-66518D?style=flat&logo=googlecolab)](https://colab.research.google.com/github/Lubna912/The-impact-of-combining-evasion-attacks-on-AI-driven-intrusion-detection-systems-in-IoT-environments/blob/main/02_Baseline_Models/GP2_model_NB.ipynb)
 
 ### Experiment matrix
 
-**FGSM**  
-[![RF Notebook](assets/card-rf-exp.svg)](03_Individual_Attacks/Copy_of_GP2_FGSM_RF_union.ipynb) [![SVM Notebook](assets/card-svm-exp.svg)](03_Individual_Attacks/Copy_of_GP2_FGSM_SVM_union.ipynb)
-
-**MIM**  
-[![RF Notebook](assets/card-rf-exp.svg)](03_Individual_Attacks/Copy_of_GP2_attack_MIM_RF.ipynb) [![SVM Notebook](assets/card-svm-exp.svg)](03_Individual_Attacks/Copy_of_GP2_attack_MIM_SVM.ipynb)
-
-**JSMA**  
-[![RF Notebook](assets/card-rf-exp.svg)](03_Individual_Attacks/Copy_of_GP2_attack_JSMA_RF.ipynb) [![SVM Notebook](assets/card-svm-exp.svg)](03_Individual_Attacks/Copy_of_GP2_attack_JSMA_SVM.ipynb)
-
-**HopSkipJump**  
-[![RF Notebook](assets/card-rf-exp.svg)](03_Individual_Attacks/Copy_of_GP2_model_RF_HopSkipJump.ipynb) [![SVM Notebook](assets/card-svm-exp.svg)](03_Individual_Attacks/Copy_of_GP2_HopSkip_SVM_union.ipynb)
-
-**ZOO**  
-[![RF Notebook](assets/card-rf-exp.svg)](03_Individual_Attacks/Copy_of_GP2_model_RF_ZOO.ipynb) [![SVM Notebook](assets/card-svm-exp.svg)](03_Individual_Attacks/Copy_of_GP2_ZOO_SVM_union.ipynb)
-
-**Combined**  
-[![RF Notebook](assets/card-rf-union.svg)](04_Combined_Attacks/GP2_RF_combined_union.ipynb) [![SVM Notebook](assets/card-svm-union.svg)](04_Combined_Attacks/GP2_SVM_combined_union.ipynb)
+| Attack | RF | SVM | Union |
+| --- | --- | --- | --- |
+| FGSM | [![RF Notebook](assets/card-rf-exp.svg)](03_Individual_Attacks/Copy_of_GP2_FGSM_RF_union.ipynb) [![Open in Colab](https://img.shields.io/badge/Colab-66518D?style=flat&logo=googlecolab)](https://colab.research.google.com/github/Lubna912/The-impact-of-combining-evasion-attacks-on-AI-driven-intrusion-detection-systems-in-IoT-environments/blob/main/03_Individual_Attacks/Copy_of_GP2_FGSM_RF_union.ipynb) | [![SVM Notebook](assets/card-svm-exp.svg)](03_Individual_Attacks/Copy_of_GP2_FGSM_SVM_union.ipynb) [![Open in Colab](https://img.shields.io/badge/Colab-66518D?style=flat&logo=googlecolab)](https://colab.research.google.com/github/Lubna912/The-impact-of-combining-evasion-attacks-on-AI-driven-intrusion-detection-systems-in-IoT-environments/blob/main/03_Individual_Attacks/Copy_of_GP2_FGSM_SVM_union.ipynb) | — |
+| MIM | [![RF Notebook](assets/card-rf-exp.svg)](03_Individual_Attacks/Copy_of_GP2_attack_MIM_RF.ipynb) [![Open in Colab](https://img.shields.io/badge/Colab-66518D?style=flat&logo=googlecolab)](https://colab.research.google.com/github/Lubna912/The-impact-of-combining-evasion-attacks-on-AI-driven-intrusion-detection-systems-in-IoT-environments/blob/main/03_Individual_Attacks/Copy_of_GP2_attack_MIM_RF.ipynb) | [![SVM Notebook](assets/card-svm-exp.svg)](03_Individual_Attacks/Copy_of_GP2_attack_MIM_SVM.ipynb) [![Open in Colab](https://img.shields.io/badge/Colab-66518D?style=flat&logo=googlecolab)](https://colab.research.google.com/github/Lubna912/The-impact-of-combining-evasion-attacks-on-AI-driven-intrusion-detection-systems-in-IoT-environments/blob/main/03_Individual_Attacks/Copy_of_GP2_attack_MIM_SVM.ipynb) | — |
+| JSMA | [![RF Notebook](assets/card-rf-exp.svg)](03_Individual_Attacks/Copy_of_GP2_attack_JSMA_RF.ipynb) [![Open in Colab](https://img.shields.io/badge/Colab-66518D?style=flat&logo=googlecolab)](https://colab.research.google.com/github/Lubna912/The-impact-of-combining-evasion-attacks-on-AI-driven-intrusion-detection-systems-in-IoT-environments/blob/main/03_Individual_Attacks/Copy_of_GP2_attack_JSMA_RF.ipynb) | [![SVM Notebook](assets/card-svm-exp.svg)](03_Individual_Attacks/Copy_of_GP2_attack_JSMA_SVM.ipynb) [![Open in Colab](https://img.shields.io/badge/Colab-66518D?style=flat&logo=googlecolab)](https://colab.research.google.com/github/Lubna912/The-impact-of-combining-evasion-attacks-on-AI-driven-intrusion-detection-systems-in-IoT-environments/blob/main/03_Individual_Attacks/Copy_of_GP2_attack_JSMA_SVM.ipynb) | — |
+| HopSkipJump | [![RF Notebook](assets/card-rf-exp.svg)](03_Individual_Attacks/Copy_of_GP2_model_RF_HopSkipJump.ipynb) [![Open in Colab](https://img.shields.io/badge/Colab-66518D?style=flat&logo=googlecolab)](https://colab.research.google.com/github/Lubna912/The-impact-of-combining-evasion-attacks-on-AI-driven-intrusion-detection-systems-in-IoT-environments/blob/main/03_Individual_Attacks/Copy_of_GP2_model_RF_HopSkipJump.ipynb) | [![SVM Notebook](assets/card-svm-exp.svg)](03_Individual_Attacks/Copy_of_GP2_HopSkip_SVM_union.ipynb) [![Open in Colab](https://img.shields.io/badge/Colab-66518D?style=flat&logo=googlecolab)](https://colab.research.google.com/github/Lubna912/The-impact-of-combining-evasion-attacks-on-AI-driven-intrusion-detection-systems-in-IoT-environments/blob/main/03_Individual_Attacks/Copy_of_GP2_HopSkip_SVM_union.ipynb) | — |
+| ZOO | [![RF Notebook](assets/card-rf-exp.svg)](03_Individual_Attacks/Copy_of_GP2_model_RF_ZOO.ipynb) [![Open in Colab](https://img.shields.io/badge/Colab-66518D?style=flat&logo=googlecolab)](https://colab.research.google.com/github/Lubna912/The-impact-of-combining-evasion-attacks-on-AI-driven-intrusion-detection-systems-in-IoT-environments/blob/main/03_Individual_Attacks/Copy_of_GP2_model_RF_ZOO.ipynb) | [![SVM Notebook](assets/card-svm-exp.svg)](03_Individual_Attacks/Copy_of_GP2_ZOO_SVM_union.ipynb) [![Open in Colab](https://img.shields.io/badge/Colab-66518D?style=flat&logo=googlecolab)](https://colab.research.google.com/github/Lubna912/The-impact-of-combining-evasion-attacks-on-AI-driven-intrusion-detection-systems-in-IoT-environments/blob/main/03_Individual_Attacks/Copy_of_GP2_ZOO_SVM_union.ipynb) | — |
+| Combined | — | — | [![RF Notebook](assets/card-rf-union.svg)](04_Combined_Attacks/GP2_RF_combined_union.ipynb) [![Open in Colab](https://img.shields.io/badge/Colab-66518D?style=flat&logo=googlecolab)](https://colab.research.google.com/github/Lubna912/The-impact-of-combining-evasion-attacks-on-AI-driven-intrusion-detection-systems-in-IoT-environments/blob/main/04_Combined_Attacks/GP2_RF_combined_union.ipynb) [![SVM Notebook](assets/card-svm-union.svg)](04_Combined_Attacks/GP2_SVM_combined_union.ipynb) [![Open in Colab](https://img.shields.io/badge/Colab-66518D?style=flat&logo=googlecolab)](https://colab.research.google.com/github/Lubna912/The-impact-of-combining-evasion-attacks-on-AI-driven-intrusion-detection-systems-in-IoT-environments/blob/main/04_Combined_Attacks/GP2_SVM_combined_union.ipynb) |
 
 ![Section divider](assets/cyber-divider.svg)
 
@@ -100,13 +91,7 @@ Each attack notebook:
 
 ### Attack methodology
 
-| Attack | How it works in this project | Library |
-| --- | --- | --- |
-| **FGSM** | One-step gradient attack. RF and SVM have no gradients, so the gradients come from a surrogate neural network (128-64 hidden units, TensorFlow), with epsilon = 0.1. It runs on the full test set and the results for the 300 common records are then selected. | ![TensorFlow](https://img.shields.io/badge/TensorFlow-66518D?style=flat) |
-| **MIM** | Iterative gradient attack with momentum. Gradients are estimated by finite differences on the target model's predicted probabilities (no surrogate model). | ![NumPy](https://img.shields.io/badge/NumPy-66518D?style=flat) |
-| **JSMA (variant)** | Changes the most influential features one at a time until the record is misclassified (untargeted). Feature influence is estimated by finite differences on the predicted probabilities. | ![NumPy](https://img.shields.io/badge/NumPy-66518D?style=flat) |
-| **HopSkipJump** | Decision-based black-box attack that only uses the model's predicted labels. | ![ART](https://img.shields.io/badge/ART-66518D?style=flat) |
-| **ZOO** | Zeroth-order black-box attack that estimates gradients from model queries. | ![ART](https://img.shields.io/badge/ART-66518D?style=flat) |
+![FGSM: One-step gradient attack. RF and SVM have no gradients, so the gradients come from a surrogate neural network (128-64 hidden units, TensorFlow), with epsilon = 0.1. It runs on the full test set and the results for the 300 common records are then selected. Library: TensorFlow. MIM: Iterative gradient attack with momentum. Gradients are estimated by finite differences on the target model's predicted probabilities (no surrogate model). Library: NumPy. JSMA (variant): Changes the most influential features one at a time until the record is misclassified (untargeted). Feature influence is estimated by finite differences on the predicted probabilities. Library: NumPy. HopSkipJump: Decision-based black-box attack that only uses the model's predicted labels. Library: ART. ZOO: Zeroth-order black-box attack that estimates gradients from model queries. Library: ART.](assets/attack-methodology.svg)
 
 **Combined (Union) attack.** After all five attack notebooks for a model have been run, open the notebook in `04_Combined_Attacks/`, set `MODEL_NAME` (`RF` or `SVM`) and run all cells. A record counts as fooled if **any** of the five attacks changes its prediction; the model is robust on a record only if it survives all five attacks. The notebook reports the Union accuracy and attack success rate and compares them with the strongest single attack.
 
