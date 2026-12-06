@@ -6,21 +6,27 @@
 
 **Contents:** [Overview](#project-overview) · [Structure](#repository-structure) · [Requirements](#environment-and-requirements) · [Workflow](#running-the-baseline) · [Attacks](#running-the-attack-experiments) · [Evaluation](#methodology-and-evaluation) · [Notebooks](#notebook-index)
 
+![ ](assets/soft-spark-divider.svg)
+
 <a name="project-overview"></a>
 
-![Project overview](assets/future-section-1.svg)
+![Project overview](assets/soft-section-1.svg)
 
 This graduation project investigates the robustness of machine-learning intrusion detection systems (IDS) in IoT environments. This repository contains data preparation, baseline classification, individual experiment and combined experiment notebooks. The baseline provides a reference for interpreting the robustness experiments discussed in the project report.
 
+![ ](assets/soft-spark-divider.svg)
+
 <a name="project-workflow"></a>
 
-![Project workflow](assets/future-section-2.svg)
+![Project workflow](assets/soft-section-2.svg)
 
 ![Animated project workflow: 5 models, 5 attack types, 18 notebooks](assets/project-workflow.svg)
 
+![ ](assets/soft-spark-divider.svg)
+
 <a name="repository-structure"></a>
 
-![Repository structure](assets/future-section-3.svg)
+![Repository structure](assets/soft-section-3.svg)
 
 - `01_Preprocessing/GP2_rebuild_sample.ipynb` — dataset sampling and stratified train/test split.
 - `02_Baseline_Models/GP2_model_RF.ipynb` — Random Forest.
@@ -32,9 +38,11 @@ This graduation project investigates the robustness of machine-learning intrusio
 - `03_Individual_Attacks/` — ten notebooks covering the five individual experiments for RF and SVM (FGSM, MIM, JSMA, HopSkipJump and ZOO).
 - `04_Combined_Attacks/` — `GP2_RF_combined_union.ipynb` and `GP2_SVM_combined_union.ipynb`.
 
+![ ](assets/soft-spark-divider.svg)
+
 <a name="notebook-index"></a>
 
-![Notebook index](assets/future-section-4.svg)
+![Notebook index](assets/soft-section-4.svg)
 
 ### <img src="assets/modern-database.svg" width="20" alt=""> Data Preparation
 
@@ -59,9 +67,11 @@ This graduation project investigates the robustness of machine-learning intrusio
 | ZOO | [![RF Notebook](assets/blue-card-rf-exp.svg)](03_Individual_Attacks/Copy_of_GP2_model_RF_ZOO.ipynb) | [![SVM Notebook](assets/blue-card-svm-exp.svg)](03_Individual_Attacks/Copy_of_GP2_ZOO_SVM_union.ipynb) | — |
 | Combined | — | — | [![RF Notebook](assets/blue-card-rf-union.svg)](04_Combined_Attacks/GP2_RF_combined_union.ipynb) [![SVM Notebook](assets/blue-card-svm-union.svg)](04_Combined_Attacks/GP2_SVM_combined_union.ipynb) |
 
+![ ](assets/soft-spark-divider.svg)
+
 <a name="environment-and-requirements"></a>
 
-![Environment and requirements](assets/future-section-5.svg)
+![Environment and requirements](assets/soft-section-5.svg)
 
 All notebooks were run in **Google Colab** (CPU runtime, no GPU) with Google Drive mounted. The versions below are the ones reported in the project report (Chapter 5, experimental setup):
 
@@ -85,9 +95,11 @@ Most packages are already available in Colab. ART is installed by the notebooks 
 %pip install -r requirements.txt
 ```
 
+![ ](assets/soft-spark-divider.svg)
+
 <a name="running-the-baseline"></a>
 
-![Running the baseline](assets/future-section-6.svg)
+![Running the baseline](assets/soft-section-6.svg)
 
 1. Open the preprocessing notebook in Google Colab and connect your authorized Google Drive.
 2. Place the original dataset archives in MyDrive, using the filenames expected by the notebook. The dataset is not included in this repository.
@@ -95,9 +107,11 @@ Most packages are already available in Colab. ART is installed by the notebooks 
 4. Open and run each baseline notebook using the generated sample and split files. Keep the same split for comparisons.
 5. Review the saved evaluation metrics and baseline results CSV.
 
+![ ](assets/soft-spark-divider.svg)
+
 <a name="running-the-attack-experiments"></a>
 
-![Running the attack experiments](assets/future-section-7.svg)
+![Running the attack experiments](assets/soft-section-7.svg)
 
 Run the baseline notebooks for RF and SVM first. Each baseline notebook saves the trained model (`<MODEL>_baseline.joblib`) and `baseline_results.csv` in `GP2 Workspace/model_results`. The attack notebooks load these files, so the same trained models and the same test split are used in every experiment.
 
@@ -123,23 +137,29 @@ Each attack notebook:
 
 ![Recommended run order: preprocessing -> baseline (RF and SVM) -> the five attack notebooks for each model -> combined (Union) notebook for each model.](assets/run-order.svg)
 
+![ ](assets/soft-spark-divider.svg)
+
 <a name="methodology-and-evaluation"></a>
 
-![Methodology and evaluation](assets/future-section-8.svg)
+![Methodology and evaluation](assets/soft-section-8.svg)
 
 Data preparation establishes a consistent dataset and split. The baseline notebooks implement feature preprocessing, classifier training and evaluation using accuracy, precision, recall and F1-score. These measurements provide the reference for the robustness analysis in the report.
 
+![ ](assets/soft-spark-divider.svg)
+
 <a name="experimental-results"></a>
 
-![Experimental results](assets/future-section-9.svg)
+![Experimental results](assets/soft-section-9.svg)
 
 ![Accuracy comparison: RF clean 96.33%, combined 0.00%; SVM clean 73.33%, combined 15.33%; 300 test records](assets/accuracy-comparison.svg)
 
 Source: saved outputs of the [RF combined notebook](04_Combined_Attacks/GP2_RF_combined_union.ipynb) and [SVM combined notebook](04_Combined_Attacks/GP2_SVM_combined_union.ipynb).
 
+![ ](assets/soft-spark-divider.svg)
+
 <a name="reproducibility-and-scope"></a>
 
-![Reproducibility and scope](assets/future-section-10.svg)
+![Reproducibility and scope](assets/soft-section-10.svg)
 
 The original notebook contents and saved outputs are preserved. All experiments use a fixed random seed (42), one saved train/test split and the same 300 test records for every attack, so the results can be reproduced by running the notebooks in the order above. The numbers reported in the project report (Chapter 6) come from these notebooks. Consult the project report for the full methodology and the discussion of the results.
 
