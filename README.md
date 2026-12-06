@@ -69,7 +69,7 @@ Python 3 in Google Colab, Google Drive access, NumPy, pandas, scikit-learn and j
 
 ### Dependency versions
 
-The notebooks identify Python 3 as the runtime. Exact historical package versions are not recorded in the repository.
+The notebooks identify Python 3 as the runtime.
 
 | Dependency | Recorded version |
 | --- | --- |
@@ -81,7 +81,7 @@ The notebooks identify Python 3 as the runtime. Exact historical package version
 | TensorFlow | Not recorded |
 | adversarial-robustness-toolbox | Not recorded |
 
-To record the installed versions in the original project environment, use `%pip show numpy pandas scikit-learn joblib tensorflow adversarial-robustness-toolbox` in Colab.
+Package version entries are pending confirmation from the original project environment. To list installed versions in Colab, use `%pip show numpy pandas scikit-learn joblib tensorflow adversarial-robustness-toolbox`.
 
 ## Running the baseline
 1. Open the preprocessing notebook in Google Colab and connect your authorized Google Drive.
