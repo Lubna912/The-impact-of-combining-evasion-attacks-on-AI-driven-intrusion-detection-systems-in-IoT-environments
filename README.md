@@ -1,10 +1,8 @@
 ![Animated project banner](assets/banner.svg)
 
-![Research Repository — animated purple snake](assets/research-snake.svg)
+![Python](https://img.shields.io/badge/Python-245B85?style=flat) ![Google Colab](https://img.shields.io/badge/Google%20Colab-245B85?style=flat) ![Machine Learning](https://img.shields.io/badge/Machine%20Learning-245B85?style=flat) ![IoT](https://img.shields.io/badge/IoT-245B85?style=flat)
 
-![Python](https://img.shields.io/badge/Python-66518d?style=flat) ![Google Colab](https://img.shields.io/badge/Google%20Colab-66518d?style=flat) ![Machine Learning](https://img.shields.io/badge/Machine%20Learning-66518d?style=flat) ![IoT](https://img.shields.io/badge/IoT-66518d?style=flat)
-
-**Contents:** [![Overview](assets/nav-overview.svg)](#project-overview) · [![Structure](assets/nav-structure.svg)](#repository-structure) · [![Requirements](assets/nav-requirements.svg)](#environment-and-requirements) · [![Workflow](assets/nav-workflow.svg)](#running-the-baseline) · [![Attacks](assets/nav-attacks.svg)](#running-the-attack-experiments) · [![Evaluation](assets/nav-evaluation.svg)](#methodology-and-evaluation) · [![Notebooks](assets/nav-notebooks.svg)](#notebook-index)
+**Contents:** [Overview](#project-overview) · [Structure](#repository-structure) · [Requirements](#environment-and-requirements) · [Workflow](#running-the-baseline) · [Attacks](#running-the-attack-experiments) · [Evaluation](#methodology-and-evaluation) · [Notebooks](#notebook-index)
 
 ---
 
@@ -26,43 +24,51 @@ This graduation project investigates the robustness of machine-learning intrusio
 - `03_Individual_Attacks/` — ten notebooks covering the five individual experiments for RF and SVM (FGSM, MIM, JSMA, HopSkipJump and ZOO).
 - `04_Combined_Attacks/` — `GP2_RF_combined_union.ipynb` and `GP2_SVM_combined_union.ipynb`.
 
-![Section divider](assets/cyber-divider.svg)
+---
 
 ## Notebook index
 
 ### Data Preparation
 
-[![GP2_rebuild_sample.ipynb](assets/card-prep.svg)](01_Preprocessing/GP2_rebuild_sample.ipynb)
+[GP2_rebuild_sample.ipynb](01_Preprocessing/GP2_rebuild_sample.ipynb)
 
 ### Baseline models
 
-[![RF](assets/card-rf.svg)](02_Baseline_Models/GP2_model_RF.ipynb) [![DT](assets/card-dt.svg)](02_Baseline_Models/GP2_model_DT.ipynb)
+[RF](02_Baseline_Models/GP2_model_RF.ipynb) [DT](02_Baseline_Models/GP2_model_DT.ipynb)
 
-[![SVM](assets/card-svm.svg)](02_Baseline_Models/GP2_model_SVM.ipynb) [![LR](assets/card-lr.svg)](02_Baseline_Models/GP2_model_LR.ipynb)
+[SVM](02_Baseline_Models/GP2_model_SVM.ipynb) [LR](02_Baseline_Models/GP2_model_LR.ipynb)
 
-[![NB](assets/card-nb.svg)](02_Baseline_Models/GP2_model_NB.ipynb)
+[NB](02_Baseline_Models/GP2_model_NB.ipynb)
 
 ### Experiment matrix
 
 | Attack | RF | SVM | Union |
 | --- | --- | --- | --- |
-| FGSM | [![RF Notebook](assets/card-rf-exp.svg)](03_Individual_Attacks/Copy_of_GP2_FGSM_RF_union.ipynb) | [![SVM Notebook](assets/card-svm-exp.svg)](03_Individual_Attacks/Copy_of_GP2_FGSM_SVM_union.ipynb) | — |
-| MIM | [![RF Notebook](assets/card-rf-exp.svg)](03_Individual_Attacks/Copy_of_GP2_attack_MIM_RF.ipynb) | [![SVM Notebook](assets/card-svm-exp.svg)](03_Individual_Attacks/Copy_of_GP2_attack_MIM_SVM.ipynb) | — |
-| JSMA | [![RF Notebook](assets/card-rf-exp.svg)](03_Individual_Attacks/Copy_of_GP2_attack_JSMA_RF.ipynb) | [![SVM Notebook](assets/card-svm-exp.svg)](03_Individual_Attacks/Copy_of_GP2_attack_JSMA_SVM.ipynb) | — |
-| HopSkipJump | [![RF Notebook](assets/card-rf-exp.svg)](03_Individual_Attacks/Copy_of_GP2_model_RF_HopSkipJump.ipynb) | [![SVM Notebook](assets/card-svm-exp.svg)](03_Individual_Attacks/Copy_of_GP2_HopSkip_SVM_union.ipynb) | — |
-| ZOO | [![RF Notebook](assets/card-rf-exp.svg)](03_Individual_Attacks/Copy_of_GP2_model_RF_ZOO.ipynb) | [![SVM Notebook](assets/card-svm-exp.svg)](03_Individual_Attacks/Copy_of_GP2_ZOO_SVM_union.ipynb) | — |
-| Combined | — | — | [![RF Notebook](assets/card-rf-union.svg)](04_Combined_Attacks/GP2_RF_combined_union.ipynb) [![SVM Notebook](assets/card-svm-union.svg)](04_Combined_Attacks/GP2_SVM_combined_union.ipynb) |
+| FGSM | [RF Notebook](03_Individual_Attacks/Copy_of_GP2_FGSM_RF_union.ipynb) | [SVM Notebook](03_Individual_Attacks/Copy_of_GP2_FGSM_SVM_union.ipynb) | — |
+| MIM | [RF Notebook](03_Individual_Attacks/Copy_of_GP2_attack_MIM_RF.ipynb) | [SVM Notebook](03_Individual_Attacks/Copy_of_GP2_attack_MIM_SVM.ipynb) | — |
+| JSMA | [RF Notebook](03_Individual_Attacks/Copy_of_GP2_attack_JSMA_RF.ipynb) | [SVM Notebook](03_Individual_Attacks/Copy_of_GP2_attack_JSMA_SVM.ipynb) | — |
+| HopSkipJump | [RF Notebook](03_Individual_Attacks/Copy_of_GP2_model_RF_HopSkipJump.ipynb) | [SVM Notebook](03_Individual_Attacks/Copy_of_GP2_HopSkip_SVM_union.ipynb) | — |
+| ZOO | [RF Notebook](03_Individual_Attacks/Copy_of_GP2_model_RF_ZOO.ipynb) | [SVM Notebook](03_Individual_Attacks/Copy_of_GP2_ZOO_SVM_union.ipynb) | — |
+| Combined | — | — | [RF Notebook](04_Combined_Attacks/GP2_RF_combined_union.ipynb) [SVM Notebook](04_Combined_Attacks/GP2_SVM_combined_union.ipynb) |
 
-![Section divider](assets/cyber-divider.svg)
+---
 
 ## Environment and requirements
 All notebooks were run in **Google Colab** (CPU runtime, no GPU) with Google Drive mounted. The versions below are the ones reported in the project report (Chapter 5, experimental setup):
 
 ### System dependencies
 
-![Python 3.13; scikit-learn 1.6.1; Adversarial Robustness Toolbox (ART) 1.20.1; pandas 2.2.3; NumPy 2.1.3; Matplotlib 3.10.0; Seaborn 0.13.2; TensorFlow: version preinstalled in Google Colab (used only for the FGSM surrogate network); joblib: version preinstalled in Google Colab](assets/dependency-terminal.svg)
+- Python 3.13
+- scikit-learn 1.6.1
+- Adversarial Robustness Toolbox (ART) 1.20.1
+- pandas 2.2.3
+- NumPy 2.1.3
+- Matplotlib 3.10.0
+- Seaborn 0.13.2
+- TensorFlow: version preinstalled in Google Colab (used only for the FGSM surrogate network)
+- joblib: version preinstalled in Google Colab
 
-[![requirements.txt](https://img.shields.io/badge/requirements.txt-66518D?style=for-the-badge&logo=python&logoColor=white)](requirements.txt)
+[![requirements.txt](https://img.shields.io/badge/requirements.txt-245B85?style=for-the-badge&logo=python&logoColor=white)](requirements.txt)
 
 Most packages are already available in Colab. ART is installed by the notebooks that need it. To install the pinned versions manually, run in a notebook cell:
 
@@ -77,7 +83,7 @@ Most packages are already available in Colab. ART is installed by the notebooks 
 4. Open and run each baseline notebook using the generated sample and split files. Keep the same split for comparisons.
 5. Review the saved evaluation metrics and baseline results CSV.
 
-![Section divider](assets/cyber-divider.svg)
+---
 
 ## Running the attack experiments
 Run the baseline notebooks for RF and SVM first. Each baseline notebook saves the trained model (`<MODEL>_baseline.joblib`) and `baseline_results.csv` in `GP2 Workspace/model_results`. The attack notebooks load these files, so the same trained models and the same test split are used in every experiment.
@@ -90,7 +96,15 @@ Each attack notebook:
 
 ### Attack methodology
 
-![FGSM: One-step gradient attack. RF and SVM have no gradients, so the gradients come from a surrogate neural network (128-64 hidden units, TensorFlow), with epsilon = 0.1. It runs on the full test set and the results for the 300 common records are then selected. Library: TensorFlow. MIM: Iterative gradient attack with momentum. Gradients are estimated by finite differences on the target model's predicted probabilities (no surrogate model). Library: NumPy. JSMA (variant): Changes the most influential features one at a time until the record is misclassified (untargeted). Feature influence is estimated by finite differences on the predicted probabilities. Library: NumPy. HopSkipJump: Decision-based black-box attack that only uses the model's predicted labels. Library: ART. ZOO: Zeroth-order black-box attack that estimates gradients from model queries. Library: ART.](assets/attack-methodology.svg)
+FGSM: One-step gradient attack. RF and SVM have no gradients, so the gradients come from a surrogate neural network (128-64 hidden units, TensorFlow), with epsilon = 0.1. It runs on the full test set and the results for the 300 common records are then selected. Library: TensorFlow.
+
+MIM: Iterative gradient attack with momentum. Gradients are estimated by finite differences on the target model's predicted probabilities (no surrogate model). Library: NumPy.
+
+JSMA (variant): Changes the most influential features one at a time until the record is misclassified (untargeted). Feature influence is estimated by finite differences on the predicted probabilities. Library: NumPy.
+
+HopSkipJump: Decision-based black-box attack that only uses the model's predicted labels. Library: ART.
+
+ZOO: Zeroth-order black-box attack that estimates gradients from model queries. Library: ART.
 
 **Combined (Union) attack.** After all five attack notebooks for a model have been run, open the notebook in `04_Combined_Attacks/`, set `MODEL_NAME` (`RF` or `SVM`) and run all cells. A record counts as fooled if **any** of the five attacks changes its prediction; the model is robust on a record only if it survives all five attacks. The notebook reports the Union accuracy and attack success rate and compares them with the strongest single attack.
 
@@ -99,7 +113,7 @@ Each attack notebook:
 ## Methodology and evaluation
 Data preparation establishes a consistent dataset and split. The baseline notebooks implement feature preprocessing, classifier training and evaluation using accuracy, precision, recall and F1-score. These measurements provide the reference for the robustness analysis in the report.
 
-![Section divider](assets/cyber-divider.svg)
+---
 
 ## Experimental results
 
@@ -108,6 +122,6 @@ Data preparation establishes a consistent dataset and split. The baseline notebo
 Source: saved outputs of the [RF combined notebook](04_Combined_Attacks/GP2_RF_combined_union.ipynb) and [SVM combined notebook](04_Combined_Attacks/GP2_SVM_combined_union.ipynb).
 
 ## Reproducibility and scope
-![The original notebook contents and saved outputs are preserved. All experiments use a fixed random seed (42), one saved train/test split and the same 300 test records for every attack, so the results can be reproduced by running the notebooks in the order above. The numbers reported in the project report (Chapter 6) come from these notebooks. Consult the project report for the full methodology and the discussion of the results.](assets/reproducibility.svg)
+The original notebook contents and saved outputs are preserved. All experiments use a fixed random seed (42), one saved train/test split and the same 300 test records for every attack, so the results can be reproduced by running the notebooks in the order above. The numbers reported in the project report (Chapter 6) come from these notebooks. Consult the project report for the full methodology and the discussion of the results.
 
 ![IoT Security Research — Graduation Research Project](assets/closing-card.svg)
