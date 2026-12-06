@@ -30,26 +30,26 @@ This graduation project investigates the robustness of machine-learning intrusio
 
 ### Data Preparation
 
-[![GP2_rebuild_sample.ipynb](assets/card-prep.svg)](01_Preprocessing/GP2_rebuild_sample.ipynb)
+[![GP2_rebuild_sample.ipynb](assets/blue-card-prep.svg)](01_Preprocessing/GP2_rebuild_sample.ipynb)
 
 ### Baseline models
 
-[![RF](assets/card-rf.svg)](02_Baseline_Models/GP2_model_RF.ipynb) [![DT](assets/card-dt.svg)](02_Baseline_Models/GP2_model_DT.ipynb)
+[![RF](assets/blue-card-rf.svg)](02_Baseline_Models/GP2_model_RF.ipynb) [![DT](assets/blue-card-dt.svg)](02_Baseline_Models/GP2_model_DT.ipynb)
 
-[![SVM](assets/card-svm.svg)](02_Baseline_Models/GP2_model_SVM.ipynb) [![LR](assets/card-lr.svg)](02_Baseline_Models/GP2_model_LR.ipynb)
+[![SVM](assets/blue-card-svm.svg)](02_Baseline_Models/GP2_model_SVM.ipynb) [![LR](assets/blue-card-lr.svg)](02_Baseline_Models/GP2_model_LR.ipynb)
 
-[![NB](assets/card-nb.svg)](02_Baseline_Models/GP2_model_NB.ipynb)
+[![NB](assets/blue-card-nb.svg)](02_Baseline_Models/GP2_model_NB.ipynb)
 
 ### Experiment matrix
 
 | Attack | RF | SVM | Union |
 | --- | --- | --- | --- |
-| FGSM | [![RF Notebook](assets/card-rf-exp.svg)](03_Individual_Attacks/Copy_of_GP2_FGSM_RF_union.ipynb) | [![SVM Notebook](assets/card-svm-exp.svg)](03_Individual_Attacks/Copy_of_GP2_FGSM_SVM_union.ipynb) | — |
-| MIM | [![RF Notebook](assets/card-rf-exp.svg)](03_Individual_Attacks/Copy_of_GP2_attack_MIM_RF.ipynb) | [![SVM Notebook](assets/card-svm-exp.svg)](03_Individual_Attacks/Copy_of_GP2_attack_MIM_SVM.ipynb) | — |
-| JSMA | [![RF Notebook](assets/card-rf-exp.svg)](03_Individual_Attacks/Copy_of_GP2_attack_JSMA_RF.ipynb) | [![SVM Notebook](assets/card-svm-exp.svg)](03_Individual_Attacks/Copy_of_GP2_attack_JSMA_SVM.ipynb) | — |
-| HopSkipJump | [![RF Notebook](assets/card-rf-exp.svg)](03_Individual_Attacks/Copy_of_GP2_model_RF_HopSkipJump.ipynb) | [![SVM Notebook](assets/card-svm-exp.svg)](03_Individual_Attacks/Copy_of_GP2_HopSkip_SVM_union.ipynb) | — |
-| ZOO | [![RF Notebook](assets/card-rf-exp.svg)](03_Individual_Attacks/Copy_of_GP2_model_RF_ZOO.ipynb) | [![SVM Notebook](assets/card-svm-exp.svg)](03_Individual_Attacks/Copy_of_GP2_ZOO_SVM_union.ipynb) | — |
-| Combined | — | — | [![RF Notebook](assets/card-rf-union.svg)](04_Combined_Attacks/GP2_RF_combined_union.ipynb) [![SVM Notebook](assets/card-svm-union.svg)](04_Combined_Attacks/GP2_SVM_combined_union.ipynb) |
+| FGSM | [![RF Notebook](assets/blue-card-rf-exp.svg)](03_Individual_Attacks/Copy_of_GP2_FGSM_RF_union.ipynb) | [![SVM Notebook](assets/blue-card-svm-exp.svg)](03_Individual_Attacks/Copy_of_GP2_FGSM_SVM_union.ipynb) | — |
+| MIM | [![RF Notebook](assets/blue-card-rf-exp.svg)](03_Individual_Attacks/Copy_of_GP2_attack_MIM_RF.ipynb) | [![SVM Notebook](assets/blue-card-svm-exp.svg)](03_Individual_Attacks/Copy_of_GP2_attack_MIM_SVM.ipynb) | — |
+| JSMA | [![RF Notebook](assets/blue-card-rf-exp.svg)](03_Individual_Attacks/Copy_of_GP2_attack_JSMA_RF.ipynb) | [![SVM Notebook](assets/blue-card-svm-exp.svg)](03_Individual_Attacks/Copy_of_GP2_attack_JSMA_SVM.ipynb) | — |
+| HopSkipJump | [![RF Notebook](assets/blue-card-rf-exp.svg)](03_Individual_Attacks/Copy_of_GP2_model_RF_HopSkipJump.ipynb) | [![SVM Notebook](assets/blue-card-svm-exp.svg)](03_Individual_Attacks/Copy_of_GP2_HopSkip_SVM_union.ipynb) | — |
+| ZOO | [![RF Notebook](assets/blue-card-rf-exp.svg)](03_Individual_Attacks/Copy_of_GP2_model_RF_ZOO.ipynb) | [![SVM Notebook](assets/blue-card-svm-exp.svg)](03_Individual_Attacks/Copy_of_GP2_ZOO_SVM_union.ipynb) | — |
+| Combined | — | — | [![RF Notebook](assets/blue-card-rf-union.svg)](04_Combined_Attacks/GP2_RF_combined_union.ipynb) [![SVM Notebook](assets/blue-card-svm-union.svg)](04_Combined_Attacks/GP2_SVM_combined_union.ipynb) |
 
 ---
 
