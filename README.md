@@ -121,5 +121,13 @@ Data preparation establishes a consistent dataset and split. The baseline notebo
 
 ![Section divider](assets/cyber-divider.svg)
 
+## Experimental results
+
+![Accuracy comparison: RF clean 96.33%, combined 0.00%; SVM clean 73.33%, combined 15.33%; 300 test records](assets/accuracy-comparison.svg)
+
+Source: saved outputs of the [RF combined notebook](04_Combined_Attacks/GP2_RF_combined_union.ipynb) and [SVM combined notebook](04_Combined_Attacks/GP2_SVM_combined_union.ipynb).
+
+![Section divider](assets/cyber-divider.svg)
+
 ## Reproducibility and scope
 The original notebook contents and saved outputs are preserved. All experiments use a fixed random seed (42), one saved train/test split and the same 300 test records for every attack, so the results can be reproduced by running the notebooks in the order above. The numbers reported in the project report (Chapter 6) come from these notebooks. Consult the project report for the full methodology and the discussion of the results.
