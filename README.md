@@ -16,6 +16,8 @@ This graduation project investigates the robustness of machine-learning intrusio
 
 ![Animated project workflow: 5 models, 5 attack types, 18 notebooks](assets/project-workflow.svg)
 
+![Section divider](assets/cyber-divider.svg)
+
 ## Repository structure
 - `01_Preprocessing/GP2_rebuild_sample.ipynb` — dataset sampling and stratified train/test split.
 - `02_Baseline_Models/GP2_model_RF.ipynb` — Random Forest.
@@ -47,8 +49,12 @@ This graduation project investigates the robustness of machine-learning intrusio
 | ZOO | [Notebook](03_Individual_Attacks/Copy_of_GP2_model_RF_ZOO.ipynb) | [Notebook](03_Individual_Attacks/Copy_of_GP2_ZOO_SVM_union.ipynb) |
 | Combined | [Notebook](04_Combined_Attacks/GP2_RF_combined_union.ipynb) | [Notebook](04_Combined_Attacks/GP2_SVM_combined_union.ipynb) |
 
+![Section divider](assets/cyber-divider.svg)
+
 ## Environment and requirements
 All notebooks were run in **Google Colab** (CPU runtime, no GPU) with Google Drive mounted. The versions below are the ones reported in the project report (Chapter 5, experimental setup):
+
+![Animated dependency overview](assets/dependency-scan.svg)
 
 | Component | Version |
 | --- | --- |
@@ -95,6 +101,8 @@ Each attack notebook:
 **Combined (Union) attack.** After all five attack notebooks for a model have been run, open the notebook in `04_Combined_Attacks/`, set `MODEL_NAME` (`RF` or `SVM`) and run all cells. A record counts as fooled if **any** of the five attacks changes its prediction; the model is robust on a record only if it survives all five attacks. The notebook reports the Union accuracy and attack success rate and compares them with the strongest single attack.
 
 **Recommended run order:** preprocessing -> baseline (RF and SVM) -> the five attack notebooks for each model -> combined (Union) notebook for each model.
+
+![Section divider](assets/cyber-divider.svg)
 
 ## Methodology and evaluation
 Data preparation establishes a consistent dataset and split. The baseline notebooks implement feature preprocessing, classifier training and evaluation using accuracy, precision, recall and F1-score. These measurements provide the reference for the robustness analysis in the report.
