@@ -102,33 +102,13 @@ Each attack notebook:
 
 ### Attack methodology
 
-![FGSM](https://img.shields.io/badge/FGSM-66518D?style=for-the-badge&logoColor=white) ![TensorFlow](https://img.shields.io/badge/TensorFlow-66518D?style=for-the-badge&logoColor=white)
-
-One-step gradient attack. RF and SVM have no gradients, so the gradients come from a surrogate neural network (128-64 hidden units, TensorFlow), with epsilon = 0.1. It runs on the full test set and the results for the 300 common records are then selected.
-
-![Section divider](assets/cyber-divider.svg)
-
-![MIM](https://img.shields.io/badge/MIM-66518D?style=for-the-badge&logoColor=white) ![NumPy](https://img.shields.io/badge/NumPy-66518D?style=for-the-badge&logoColor=white)
-
-Iterative gradient attack with momentum. Gradients are estimated by finite differences on the target model's predicted probabilities (no surrogate model).
-
-![Section divider](assets/cyber-divider.svg)
-
-![JSMA (variant)](https://img.shields.io/badge/JSMA%20(variant)-66518D?style=for-the-badge&logoColor=white) ![NumPy](https://img.shields.io/badge/NumPy-66518D?style=for-the-badge&logoColor=white)
-
-Changes the most influential features one at a time until the record is misclassified (untargeted). Feature influence is estimated by finite differences on the predicted probabilities.
-
-![Section divider](assets/cyber-divider.svg)
-
-![HopSkipJump](https://img.shields.io/badge/HopSkipJump-66518D?style=for-the-badge&logoColor=white) ![ART](https://img.shields.io/badge/ART-66518D?style=for-the-badge&logoColor=white)
-
-Decision-based black-box attack that only uses the model's predicted labels.
-
-![Section divider](assets/cyber-divider.svg)
-
-![ZOO](https://img.shields.io/badge/ZOO-66518D?style=for-the-badge&logoColor=white) ![ART](https://img.shields.io/badge/ART-66518D?style=for-the-badge&logoColor=white)
-
-Zeroth-order black-box attack that estimates gradients from model queries.
+| Attack | How it works in this project | Library |
+| --- | --- | --- |
+| **FGSM** | One-step gradient attack. RF and SVM have no gradients, so the gradients come from a surrogate neural network (128-64 hidden units, TensorFlow), with epsilon = 0.1. It runs on the full test set and the results for the 300 common records are then selected. | ![TensorFlow](https://img.shields.io/badge/TensorFlow-66518D?style=flat-square) |
+| **MIM** | Iterative gradient attack with momentum. Gradients are estimated by finite differences on the target model's predicted probabilities (no surrogate model). | ![NumPy](https://img.shields.io/badge/NumPy-66518D?style=flat-square) |
+| **JSMA (variant)** | Changes the most influential features one at a time until the record is misclassified (untargeted). Feature influence is estimated by finite differences on the predicted probabilities. | ![NumPy](https://img.shields.io/badge/NumPy-66518D?style=flat-square) |
+| **HopSkipJump** | Decision-based black-box attack that only uses the model's predicted labels. | ![ART](https://img.shields.io/badge/ART-66518D?style=flat-square) |
+| **ZOO** | Zeroth-order black-box attack that estimates gradients from model queries. | ![ART](https://img.shields.io/badge/ART-66518D?style=flat-square) |
 
 **Combined (Union) attack.** After all five attack notebooks for a model have been run, open the notebook in `04_Combined_Attacks/`, set `MODEL_NAME` (`RF` or `SVM`) and run all cells. A record counts as fooled if **any** of the five attacks changes its prediction; the model is robust on a record only if it survives all five attacks. The notebook reports the Union accuracy and attack success rate and compares them with the strongest single attack.
 
