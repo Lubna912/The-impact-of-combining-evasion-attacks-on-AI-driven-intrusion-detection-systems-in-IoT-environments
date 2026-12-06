@@ -31,6 +31,8 @@ This graduation project investigates the robustness of machine-learning intrusio
 
 ## Notebook index
 
+![Research dashboard — baseline models and experiment matrix](assets/research-dashboard.svg)
+
 ### Baseline models
 
 | Stage | Notebook |
