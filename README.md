@@ -5,7 +5,7 @@
 
 ![Python](https://img.shields.io/badge/Python-66518d?style=flat-square) ![Google Colab](https://img.shields.io/badge/Google%20Colab-66518d?style=flat-square) ![Machine Learning](https://img.shields.io/badge/Machine%20Learning-66518d?style=flat-square) ![IoT](https://img.shields.io/badge/IoT-66518d?style=flat-square)
 
-**Contents:** [Overview](#project-overview) · [Structure](#repository-structure) · [Requirements](#environment-and-requirements) · [Workflow](#running-the-baseline) · [Evaluation](#methodology-and-evaluation) · [Notebooks](#notebook-index)
+**Contents:** [Overview](#project-overview) · [Structure](#repository-structure) · [Requirements](#environment-and-requirements) · [Workflow](#running-the-baseline) · [Attacks](#running-the-attack-experiments) · [Evaluation](#methodology-and-evaluation) · [Notebooks](#notebook-index)
 
 ---
 
@@ -47,41 +47,26 @@ This graduation project investigates the robustness of machine-learning intrusio
 | ZOO | [Notebook](03_Individual_Attacks/Copy_of_GP2_model_RF_ZOO.ipynb) | [Notebook](03_Individual_Attacks/Copy_of_GP2_ZOO_SVM_union.ipynb) |
 | Combined | [Notebook](04_Combined_Attacks/GP2_RF_combined_union.ipynb) | [Notebook](04_Combined_Attacks/GP2_SVM_combined_union.ipynb) |
 
-### Experiment notebook descriptions
-
-Each individual experiment has a separate notebook for Random Forest (RF) and Support Vector Machine (SVM). The notebook links above identify the corresponding model and experiment.
-
-| Experiment | Research purpose |
-| --- | --- |
-| FGSM | Evaluate IDS robustness under the FGSM experiment. |
-| MIM | Evaluate IDS robustness under the momentum-based experiment. |
-| JSMA | Evaluate IDS robustness under the saliency-based experiment. |
-| HopSkipJump | Evaluate IDS robustness under the decision-based experiment. |
-| ZOO | Evaluate IDS robustness under the zeroth-order experiment. |
-| Combined | Assess the aggregate impact of the individual experiments separately for RF and SVM. |
-
 ## Environment and requirements
-Python 3 in Google Colab, Google Drive access, NumPy, pandas, scikit-learn and joblib. The notebooks also import TensorFlow and the Adversarial Robustness Toolbox. See [requirements.txt](requirements.txt) for the directly observed third-party dependencies. Colab normally provides the baseline packages. If missing, install them in a notebook cell:
+All notebooks were run in **Google Colab** (CPU runtime, no GPU) with Google Drive mounted. The versions below are the ones reported in the project report (Chapter 5, experimental setup):
+
+| Component | Version |
+| --- | --- |
+| Python | 3.13 |
+| scikit-learn | 1.6.1 |
+| Adversarial Robustness Toolbox (ART) | 1.20.1 |
+| pandas | 2.2.3 |
+| NumPy | 2.1.3 |
+| Matplotlib | 3.10.0 |
+| Seaborn | 0.13.2 |
+| TensorFlow | version preinstalled in Google Colab (used only for the FGSM surrogate network) |
+| joblib | version preinstalled in Google Colab |
+
+Most packages are already available in Colab. ART is installed by the notebooks that need it. To install the pinned versions manually, run in a notebook cell:
 
 ```python
-%pip install numpy pandas scikit-learn joblib
+%pip install -r requirements.txt
 ```
-
-### Dependency versions
-
-The notebooks identify Python 3 as the runtime.
-
-| Dependency | Recorded version |
-| --- | --- |
-| Python | 3 (minor version unspecified) |
-| NumPy | Not recorded |
-| pandas | Not recorded |
-| scikit-learn | Not recorded |
-| joblib | Not recorded |
-| TensorFlow | Not recorded |
-| adversarial-robustness-toolbox | Not recorded |
-
-Package version entries are pending confirmation from the original project environment. To list installed versions in Colab, use `%pip show numpy pandas scikit-learn joblib tensorflow adversarial-robustness-toolbox`.
 
 ## Running the baseline
 1. Open the preprocessing notebook in Google Colab and connect your authorized Google Drive.
@@ -90,11 +75,29 @@ Package version entries are pending confirmation from the original project envir
 4. Open and run each baseline notebook using the generated sample and split files. Keep the same split for comparisons.
 5. Review the saved evaluation metrics and baseline results CSV.
 
-## Experimental workflow
-The individual and combined experiment notebooks are organized separately from baseline training. Their purpose is to support comparison of IDS robustness against the baseline using the evaluation measures described in the report. Consult the report for the experimental design and interpretation of results. 
+## Running the attack experiments
+Run the baseline notebooks for RF and SVM first. Each baseline notebook saves the trained model (`<MODEL>_baseline.joblib`) and `baseline_results.csv` in `GP2 Workspace/model_results`. The attack notebooks load these files, so the same trained models and the same test split are used in every experiment.
+
+Each attack notebook:
+1. Loads the saved model and the saved test split.
+2. Selects a fixed stratified subset of **300 test records** (`N_ATTACK = 300`, seed 42), so clean and adversarial results are measured on the same records for every attack.
+3. Generates the adversarial records and evaluates accuracy, precision, recall, F1-score and attack success rate.
+4. Appends a summary row to `attack_results.csv` and saves a per-record file `perrecord_<MODEL>_<ATTACK>.csv`, which is needed by the combined (Union) notebook.
+
+| Attack | How it works in this project | Library |
+| --- | --- | --- |
+| FGSM | One-step gradient attack. RF and SVM have no gradients, so the gradients come from a surrogate neural network (128-64 hidden units, TensorFlow), with epsilon = 0.1. It runs on the full test set and the results for the 300 common records are then selected. | TensorFlow |
+| MIM | Iterative gradient attack with momentum. Gradients are estimated by finite differences on the target model's predicted probabilities (no surrogate model). | NumPy |
+| JSMA (variant) | Changes the most influential features one at a time until the record is misclassified (untargeted). Feature influence is estimated by finite differences on the predicted probabilities. | NumPy |
+| HopSkipJump | Decision-based black-box attack that only uses the model's predicted labels. | ART |
+| ZOO | Zeroth-order black-box attack that estimates gradients from model queries. | ART |
+
+**Combined (Union) attack.** After all five attack notebooks for a model have been run, open the notebook in `04_Combined_Attacks/`, set `MODEL_NAME` (`RF` or `SVM`) and run all cells. A record counts as fooled if **any** of the five attacks changes its prediction; the model is robust on a record only if it survives all five attacks. The notebook reports the Union accuracy and attack success rate and compares them with the strongest single attack.
+
+**Recommended run order:** preprocessing -> baseline (RF and SVM) -> the five attack notebooks for each model -> combined (Union) notebook for each model.
 
 ## Methodology and evaluation
 Data preparation establishes a consistent dataset and split. The baseline notebooks implement feature preprocessing, classifier training and evaluation using accuracy, precision, recall and F1-score. These measurements provide the reference for the robustness analysis in the report.
 
 ## Reproducibility and scope
-The original notebook contents and saved outputs are preserved. The repository includes baseline and experimental notebooks. Consult the project report for the broader experimental methodology and findings.
+The original notebook contents and saved outputs are preserved. All experiments use a fixed random seed (42), one saved train/test split and the same 300 test records for every attack, so the results can be reproduced by running the notebooks in the order above. The numbers reported in the project report (Chapter 6) come from these notebooks. Consult the project report for the full methodology and the discussion of the results.
