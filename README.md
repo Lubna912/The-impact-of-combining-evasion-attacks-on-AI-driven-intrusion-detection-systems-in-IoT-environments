@@ -1,7 +1,6 @@
 ![Animated project banner](assets/banner.svg)
 
-# The Impact of Combining Evasion Attacks on AI-Driven Intrusion Detection Systems in IoT Environments
-
+![Research Repository — animated purple snake](assets/research-snake.svg)
 
 ![Python](https://img.shields.io/badge/Python-66518d?style=flat) ![Google Colab](https://img.shields.io/badge/Google%20Colab-66518d?style=flat) ![Machine Learning](https://img.shields.io/badge/Machine%20Learning-66518d?style=flat) ![IoT](https://img.shields.io/badge/IoT-66518d?style=flat)
 
