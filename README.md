@@ -5,7 +5,7 @@
 
 ![Python](https://img.shields.io/badge/Python-66518d?style=flat-square) ![Google Colab](https://img.shields.io/badge/Google%20Colab-66518d?style=flat-square) ![Machine Learning](https://img.shields.io/badge/Machine%20Learning-66518d?style=flat-square) ![IoT](https://img.shields.io/badge/IoT-66518d?style=flat-square)
 
-**Contents:** [Overview](#project-overview) · [Structure](#repository-structure) · [Requirements](#environment-and-requirements) · [Workflow](#running-the-baseline) · [Evaluation](#methodology-and-evaluation)
+**Contents:** [Overview](#project-overview) · [Structure](#repository-structure) · [Requirements](#environment-and-requirements) · [Workflow](#running-the-baseline) · [Evaluation](#methodology-and-evaluation) · [Notebooks](#notebook-index)
 
 ---
 
@@ -27,8 +27,28 @@ This graduation project investigates the robustness of machine-learning intrusio
 - `03_Individual_Attacks/` — ten notebooks covering the five individual experiments for RF and SVM (FGSM, MIM, JSMA, HopSkipJump and ZOO).
 - `04_Combined_Attacks/` — `GP2_RF_combined_union.ipynb` and `GP2_SVM_combined_union.ipynb`.
 
+## Notebook index
+
+| Stage | Notebook |
+| --- | --- |
+| Data preparation | [Preprocessing](01_Preprocessing/GP2_rebuild_sample.ipynb) |
+| Baseline | [RF](02_Baseline_Models/GP2_model_RF.ipynb) |
+| Baseline | [DT](02_Baseline_Models/GP2_model_DT.ipynb) |
+| Baseline | [SVM](02_Baseline_Models/GP2_model_SVM.ipynb) |
+| Baseline | [LR](02_Baseline_Models/GP2_model_LR.ipynb) |
+| Baseline | [NB](02_Baseline_Models/GP2_model_NB.ipynb) |
+
+| Experiment | Random Forest | SVM |
+| --- | --- | --- |
+| FGSM | [Notebook](03_Individual_Attacks/Copy_of_GP2_FGSM_RF_union.ipynb) | [Notebook](03_Individual_Attacks/Copy_of_GP2_FGSM_SVM_union.ipynb) |
+| MIM | [Notebook](03_Individual_Attacks/Copy_of_GP2_attack_MIM_RF.ipynb) | [Notebook](03_Individual_Attacks/Copy_of_GP2_attack_MIM_SVM.ipynb) |
+| JSMA | [Notebook](03_Individual_Attacks/Copy_of_GP2_attack_JSMA_RF.ipynb) | [Notebook](03_Individual_Attacks/Copy_of_GP2_attack_JSMA_SVM.ipynb) |
+| HopSkipJump | [Notebook](03_Individual_Attacks/Copy_of_GP2_model_RF_HopSkipJump.ipynb) | [Notebook](03_Individual_Attacks/Copy_of_GP2_HopSkip_SVM_union.ipynb) |
+| ZOO | [Notebook](03_Individual_Attacks/Copy_of_GP2_model_RF_ZOO.ipynb) | [Notebook](03_Individual_Attacks/Copy_of_GP2_ZOO_SVM_union.ipynb) |
+| Combined | [Notebook](04_Combined_Attacks/GP2_RF_combined_union.ipynb) | [Notebook](04_Combined_Attacks/GP2_SVM_combined_union.ipynb) |
+
 ## Environment and requirements
-Python 3 in Google Colab, Google Drive access, NumPy, pandas, scikit-learn and joblib. Colab normally provides these packages. If missing, install them in a notebook cell:
+Python 3 in Google Colab, Google Drive access, NumPy, pandas, scikit-learn and joblib. The notebooks also import TensorFlow and the Adversarial Robustness Toolbox. See [requirements.txt](requirements.txt) for the directly observed third-party dependencies. Package versions are not pinned because the tested environment has not been verified. Colab normally provides the baseline packages. If missing, install them in a notebook cell:
 
 ```python
 %pip install numpy pandas scikit-learn joblib
