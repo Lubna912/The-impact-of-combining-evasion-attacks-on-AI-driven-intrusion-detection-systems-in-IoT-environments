@@ -1,0 +1,8 @@
+# Direct dependencies observed in the notebooks.
+# Versions are not pinned; original runtime versions were not verified.
+numpy
+pandas
+scikit-learn
+joblib
+tensorflow
+adversarial-robustness-toolbox
