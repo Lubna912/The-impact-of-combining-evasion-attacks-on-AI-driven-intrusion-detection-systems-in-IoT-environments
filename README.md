@@ -6,14 +6,14 @@
 
 ---
 
-## Project overview
+## <img src="assets/modern-target.svg" width="20" alt=""> Project overview
 This graduation project investigates the robustness of machine-learning intrusion detection systems (IDS) in IoT environments. This repository contains data preparation, baseline classification, individual experiment and combined experiment notebooks. The baseline provides a reference for interpreting the robustness experiments discussed in the project report.
 
-## Project workflow
+## <img src="assets/modern-workflow.svg" width="20" alt=""> Project workflow
 
 ![Animated project workflow: 5 models, 5 attack types, 18 notebooks](assets/project-workflow.svg)
 
-## Repository structure
+## <img src="assets/modern-folder.svg" width="20" alt=""> Repository structure
 - `01_Preprocessing/GP2_rebuild_sample.ipynb` — dataset sampling and stratified train/test split.
 - `02_Baseline_Models/GP2_model_RF.ipynb` — Random Forest.
 - `02_Baseline_Models/GP2_model_DT.ipynb` — Decision Tree.
@@ -26,13 +26,13 @@ This graduation project investigates the robustness of machine-learning intrusio
 
 ---
 
-## Notebook index
+## <img src="assets/modern-code.svg" width="20" alt=""> Notebook index
 
-### Data Preparation
+### <img src="assets/modern-database.svg" width="20" alt=""> Data Preparation
 
 [![GP2_rebuild_sample.ipynb](assets/blue-card-prep.svg)](01_Preprocessing/GP2_rebuild_sample.ipynb)
 
-### Baseline models
+### <img src="assets/modern-cpu.svg" width="20" alt=""> Baseline models
 
 [![RF](assets/blue-card-rf.svg)](02_Baseline_Models/GP2_model_RF.ipynb) [![DT](assets/blue-card-dt.svg)](02_Baseline_Models/GP2_model_DT.ipynb)
 
@@ -40,7 +40,7 @@ This graduation project investigates the robustness of machine-learning intrusio
 
 [![NB](assets/blue-card-nb.svg)](02_Baseline_Models/GP2_model_NB.ipynb)
 
-### Experiment matrix
+### <img src="assets/modern-grid.svg" width="20" alt=""> Experiment matrix
 
 | Attack | RF | SVM | Union |
 | --- | --- | --- | --- |
@@ -53,20 +53,20 @@ This graduation project investigates the robustness of machine-learning intrusio
 
 ---
 
-## Environment and requirements
+## <img src="assets/modern-terminal.svg" width="20" alt=""> Environment and requirements
 All notebooks were run in **Google Colab** (CPU runtime, no GPU) with Google Drive mounted. The versions below are the ones reported in the project report (Chapter 5, experimental setup):
 
-### System dependencies
+### <img src="assets/modern-layers.svg" width="20" alt=""> System dependencies
 
-- Python 3.13
-- scikit-learn 1.6.1
-- Adversarial Robustness Toolbox (ART) 1.20.1
-- pandas 2.2.3
-- NumPy 2.1.3
-- Matplotlib 3.10.0
-- Seaborn 0.13.2
-- TensorFlow: version preinstalled in Google Colab (used only for the FGSM surrogate network)
-- joblib: version preinstalled in Google Colab
+- **Python** 3.13
+- **scikit-learn** 1.6.1
+- **Adversarial Robustness Toolbox (ART)** 1.20.1
+- **pandas** 2.2.3
+- **NumPy** 2.1.3
+- **Matplotlib** 3.10.0
+- **Seaborn** 0.13.2
+- **TensorFlow**: version preinstalled in Google Colab (used only for the FGSM surrogate network)
+- **joblib**: version preinstalled in Google Colab
 
 [![requirements.txt](https://img.shields.io/badge/requirements.txt-245B85?style=for-the-badge&logo=python&logoColor=white)](requirements.txt)
 
@@ -76,7 +76,7 @@ Most packages are already available in Colab. ART is installed by the notebooks 
 %pip install -r requirements.txt
 ```
 
-## Running the baseline
+## <img src="assets/modern-play.svg" width="20" alt=""> Running the baseline
 1. Open the preprocessing notebook in Google Colab and connect your authorized Google Drive.
 2. Place the original dataset archives in MyDrive, using the filenames expected by the notebook. The dataset is not included in this repository.
 3. Run the preprocessing notebook to create the 5% sample and stratified 70/30 split in `GP2 Workspace/sample_data`. The notebook uses seed 42.
@@ -85,7 +85,7 @@ Most packages are already available in Colab. ART is installed by the notebooks 
 
 ---
 
-## Running the attack experiments
+## <img src="assets/modern-shield.svg" width="20" alt=""> Running the attack experiments
 Run the baseline notebooks for RF and SVM first. Each baseline notebook saves the trained model (`<MODEL>_baseline.joblib`) and `baseline_results.csv` in `GP2 Workspace/model_results`. The attack notebooks load these files, so the same trained models and the same test split are used in every experiment.
 
 Each attack notebook:
@@ -94,34 +94,34 @@ Each attack notebook:
 3. Generates the adversarial records and evaluates accuracy, precision, recall, F1-score and attack success rate.
 4. Appends a summary row to `attack_results.csv` and saves a per-record file `perrecord_<MODEL>_<ATTACK>.csv`, which is needed by the combined (Union) notebook.
 
-### Attack methodology
+### <img src="assets/modern-flask.svg" width="20" alt=""> Attack methodology
 
-FGSM: One-step gradient attack. RF and SVM have no gradients, so the gradients come from a surrogate neural network (128-64 hidden units, TensorFlow), with epsilon = 0.1. It runs on the full test set and the results for the 300 common records are then selected. Library: TensorFlow.
+**FGSM:** One-step gradient attack. RF and SVM have no gradients, so the gradients come from a surrogate neural network (128-64 hidden units, TensorFlow), with epsilon = 0.1. It runs on the full test set and the results for the 300 common records are then selected. Library: TensorFlow.
 
-MIM: Iterative gradient attack with momentum. Gradients are estimated by finite differences on the target model's predicted probabilities (no surrogate model). Library: NumPy.
+**MIM:** Iterative gradient attack with momentum. Gradients are estimated by finite differences on the target model's predicted probabilities (no surrogate model). Library: NumPy.
 
-JSMA (variant): Changes the most influential features one at a time until the record is misclassified (untargeted). Feature influence is estimated by finite differences on the predicted probabilities. Library: NumPy.
+**JSMA (variant):** Changes the most influential features one at a time until the record is misclassified (untargeted). Feature influence is estimated by finite differences on the predicted probabilities. Library: NumPy.
 
-HopSkipJump: Decision-based black-box attack that only uses the model's predicted labels. Library: ART.
+**HopSkipJump:** Decision-based black-box attack that only uses the model's predicted labels. Library: ART.
 
-ZOO: Zeroth-order black-box attack that estimates gradients from model queries. Library: ART.
+**ZOO:** Zeroth-order black-box attack that estimates gradients from model queries. Library: ART.
 
 **Combined (Union) attack.** After all five attack notebooks for a model have been run, open the notebook in `04_Combined_Attacks/`, set `MODEL_NAME` (`RF` or `SVM`) and run all cells. A record counts as fooled if **any** of the five attacks changes its prediction; the model is robust on a record only if it survives all five attacks. The notebook reports the Union accuracy and attack success rate and compares them with the strongest single attack.
 
 ![Recommended run order: preprocessing -> baseline (RF and SVM) -> the five attack notebooks for each model -> combined (Union) notebook for each model.](assets/run-order.svg)
 
-## Methodology and evaluation
+## <img src="assets/modern-check.svg" width="20" alt=""> Methodology and evaluation
 Data preparation establishes a consistent dataset and split. The baseline notebooks implement feature preprocessing, classifier training and evaluation using accuracy, precision, recall and F1-score. These measurements provide the reference for the robustness analysis in the report.
 
 ---
 
-## Experimental results
+## <img src="assets/modern-chart.svg" width="20" alt=""> Experimental results
 
 ![Accuracy comparison: RF clean 96.33%, combined 0.00%; SVM clean 73.33%, combined 15.33%; 300 test records](assets/accuracy-comparison.svg)
 
 Source: saved outputs of the [RF combined notebook](04_Combined_Attacks/GP2_RF_combined_union.ipynb) and [SVM combined notebook](04_Combined_Attacks/GP2_SVM_combined_union.ipynb).
 
-## Reproducibility and scope
+## <img src="assets/modern-book.svg" width="20" alt=""> Reproducibility and scope
 The original notebook contents and saved outputs are preserved. All experiments use a fixed random seed (42), one saved train/test split and the same 300 test records for every attack, so the results can be reproduced by running the notebooks in the order above. The numbers reported in the project report (Chapter 6) come from these notebooks. Consult the project report for the full methodology and the discussion of the results.
 
 ![IoT Security Research — Graduation Research Project](assets/closing-card.svg)
