@@ -47,12 +47,41 @@ This graduation project investigates the robustness of machine-learning intrusio
 | ZOO | [Notebook](03_Individual_Attacks/Copy_of_GP2_model_RF_ZOO.ipynb) | [Notebook](03_Individual_Attacks/Copy_of_GP2_ZOO_SVM_union.ipynb) |
 | Combined | [Notebook](04_Combined_Attacks/GP2_RF_combined_union.ipynb) | [Notebook](04_Combined_Attacks/GP2_SVM_combined_union.ipynb) |
 
+### Experiment notebook descriptions
+
+Each individual experiment has a separate notebook for Random Forest (RF) and Support Vector Machine (SVM). The notebook links above identify the corresponding model and experiment.
+
+| Experiment | Research purpose |
+| --- | --- |
+| FGSM | Evaluate IDS robustness under the FGSM experiment. |
+| MIM | Evaluate IDS robustness under the momentum-based experiment. |
+| JSMA | Evaluate IDS robustness under the saliency-based experiment. |
+| HopSkipJump | Evaluate IDS robustness under the decision-based experiment. |
+| ZOO | Evaluate IDS robustness under the zeroth-order experiment. |
+| Combined | Assess the aggregate impact of the individual experiments separately for RF and SVM. |
+
 ## Environment and requirements
-Python 3 in Google Colab, Google Drive access, NumPy, pandas, scikit-learn and joblib. The notebooks also import TensorFlow and the Adversarial Robustness Toolbox. See [requirements.txt](requirements.txt) for the directly observed third-party dependencies. Package versions are not pinned because the tested environment has not been verified. Colab normally provides the baseline packages. If missing, install them in a notebook cell:
+Python 3 in Google Colab, Google Drive access, NumPy, pandas, scikit-learn and joblib. The notebooks also import TensorFlow and the Adversarial Robustness Toolbox. See [requirements.txt](requirements.txt) for the directly observed third-party dependencies. Colab normally provides the baseline packages. If missing, install them in a notebook cell:
 
 ```python
 %pip install numpy pandas scikit-learn joblib
 ```
+
+### Dependency versions
+
+The notebooks identify Python 3 as the runtime. Exact historical package versions are not recorded in the repository.
+
+| Dependency | Recorded version |
+| --- | --- |
+| Python | 3 (minor version unspecified) |
+| NumPy | Not recorded |
+| pandas | Not recorded |
+| scikit-learn | Not recorded |
+| joblib | Not recorded |
+| TensorFlow | Not recorded |
+| adversarial-robustness-toolbox | Not recorded |
+
+To record the installed versions in the original project environment, use `%pip show numpy pandas scikit-learn joblib tensorflow adversarial-robustness-toolbox` in Colab.
 
 ## Running the baseline
 1. Open the preprocessing notebook in Google Colab and connect your authorized Google Drive.
@@ -62,10 +91,10 @@ Python 3 in Google Colab, Google Drive access, NumPy, pandas, scikit-learn and j
 5. Review the saved evaluation metrics and baseline results CSV.
 
 ## Experimental workflow
-The individual and combined experiment notebooks are organized separately from baseline training. Their purpose is to support comparison of IDS robustness against the baseline using the evaluation measures described in the report. Consult the report for the experimental design and interpretation of results. Dependencies and execution of these additional notebooks have not been independently validated.
+The individual and combined experiment notebooks are organized separately from baseline training. Their purpose is to support comparison of IDS robustness against the baseline using the evaluation measures described in the report. Consult the report for the experimental design and interpretation of results. 
 
 ## Methodology and evaluation
 Data preparation establishes a consistent dataset and split. The baseline notebooks implement feature preprocessing, classifier training and evaluation using accuracy, precision, recall and F1-score. These measurements provide the reference for the robustness analysis in the report.
 
 ## Reproducibility and scope
-The original notebook contents and saved outputs are preserved. Package versions and fresh execution have not been independently verified. The repository includes baseline and experimental notebooks. End-to-end execution and agreement with the final report have not been independently verified. Consult the project report for the broader experimental methodology and findings.
+The original notebook contents and saved outputs are preserved. The repository includes baseline and experimental notebooks. Consult the project report for the broader experimental methodology and findings.
