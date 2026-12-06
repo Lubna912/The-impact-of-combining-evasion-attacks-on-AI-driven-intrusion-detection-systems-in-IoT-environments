@@ -12,6 +12,10 @@
 ## Project overview
 This graduation project investigates the robustness of machine-learning intrusion detection systems (IDS) in IoT environments. This repository contains data preparation, baseline classification, individual experiment and combined experiment notebooks. The baseline provides a reference for interpreting the robustness experiments discussed in the project report.
 
+## Project workflow
+
+![Animated project workflow: 5 models, 5 attack types, 18 notebooks](assets/project-workflow.svg)
+
 ## Repository structure
 - `01_Preprocessing/GP2_rebuild_sample.ipynb` — dataset sampling and stratified train/test split.
 - `02_Baseline_Models/GP2_model_RF.ipynb` — Random Forest.
