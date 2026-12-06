@@ -31,23 +31,29 @@ This graduation project investigates the robustness of machine-learning intrusio
 
 ## Notebook index
 
+### Baseline models
+
 | Stage | Notebook |
 | --- | --- |
-| Data preparation | [Preprocessing](01_Preprocessing/GP2_rebuild_sample.ipynb) |
-| Baseline | [RF](02_Baseline_Models/GP2_model_RF.ipynb) |
-| Baseline | [DT](02_Baseline_Models/GP2_model_DT.ipynb) |
-| Baseline | [SVM](02_Baseline_Models/GP2_model_SVM.ipynb) |
-| Baseline | [LR](02_Baseline_Models/GP2_model_LR.ipynb) |
-| Baseline | [NB](02_Baseline_Models/GP2_model_NB.ipynb) |
+| Data preparation | [![Preprocessing](https://img.shields.io/badge/Preprocessing-66518D?style=for-the-badge&logo=jupyter&logoColor=white)](01_Preprocessing/GP2_rebuild_sample.ipynb) |
+| Baseline | [![RF](https://img.shields.io/badge/RF-66518D?style=for-the-badge&logo=jupyter&logoColor=white)](02_Baseline_Models/GP2_model_RF.ipynb) |
+| Baseline | [![DT](https://img.shields.io/badge/DT-66518D?style=for-the-badge&logo=jupyter&logoColor=white)](02_Baseline_Models/GP2_model_DT.ipynb) |
+| Baseline | [![SVM](https://img.shields.io/badge/SVM-66518D?style=for-the-badge&logo=jupyter&logoColor=white)](02_Baseline_Models/GP2_model_SVM.ipynb) |
+| Baseline | [![LR](https://img.shields.io/badge/LR-66518D?style=for-the-badge&logo=jupyter&logoColor=white)](02_Baseline_Models/GP2_model_LR.ipynb) |
+| Baseline | [![NB](https://img.shields.io/badge/NB-66518D?style=for-the-badge&logo=jupyter&logoColor=white)](02_Baseline_Models/GP2_model_NB.ipynb) |
+
+![Section divider](assets/cyber-divider.svg)
+
+### Experiment matrix
 
 | Experiment | Random Forest | SVM |
 | --- | --- | --- |
-| FGSM | [Notebook](03_Individual_Attacks/Copy_of_GP2_FGSM_RF_union.ipynb) | [Notebook](03_Individual_Attacks/Copy_of_GP2_FGSM_SVM_union.ipynb) |
-| MIM | [Notebook](03_Individual_Attacks/Copy_of_GP2_attack_MIM_RF.ipynb) | [Notebook](03_Individual_Attacks/Copy_of_GP2_attack_MIM_SVM.ipynb) |
-| JSMA | [Notebook](03_Individual_Attacks/Copy_of_GP2_attack_JSMA_RF.ipynb) | [Notebook](03_Individual_Attacks/Copy_of_GP2_attack_JSMA_SVM.ipynb) |
-| HopSkipJump | [Notebook](03_Individual_Attacks/Copy_of_GP2_model_RF_HopSkipJump.ipynb) | [Notebook](03_Individual_Attacks/Copy_of_GP2_HopSkip_SVM_union.ipynb) |
-| ZOO | [Notebook](03_Individual_Attacks/Copy_of_GP2_model_RF_ZOO.ipynb) | [Notebook](03_Individual_Attacks/Copy_of_GP2_ZOO_SVM_union.ipynb) |
-| Combined | [Notebook](04_Combined_Attacks/GP2_RF_combined_union.ipynb) | [Notebook](04_Combined_Attacks/GP2_SVM_combined_union.ipynb) |
+| **FGSM** | [![RF Notebook](https://img.shields.io/badge/RF%20Notebook-493765?style=for-the-badge&logo=jupyter&logoColor=white)](03_Individual_Attacks/Copy_of_GP2_FGSM_RF_union.ipynb) | [![SVM Notebook](https://img.shields.io/badge/SVM%20Notebook-493765?style=for-the-badge&logo=jupyter&logoColor=white)](03_Individual_Attacks/Copy_of_GP2_FGSM_SVM_union.ipynb) |
+| **MIM** | [![RF Notebook](https://img.shields.io/badge/RF%20Notebook-493765?style=for-the-badge&logo=jupyter&logoColor=white)](03_Individual_Attacks/Copy_of_GP2_attack_MIM_RF.ipynb) | [![SVM Notebook](https://img.shields.io/badge/SVM%20Notebook-493765?style=for-the-badge&logo=jupyter&logoColor=white)](03_Individual_Attacks/Copy_of_GP2_attack_MIM_SVM.ipynb) |
+| **JSMA** | [![RF Notebook](https://img.shields.io/badge/RF%20Notebook-493765?style=for-the-badge&logo=jupyter&logoColor=white)](03_Individual_Attacks/Copy_of_GP2_attack_JSMA_RF.ipynb) | [![SVM Notebook](https://img.shields.io/badge/SVM%20Notebook-493765?style=for-the-badge&logo=jupyter&logoColor=white)](03_Individual_Attacks/Copy_of_GP2_attack_JSMA_SVM.ipynb) |
+| **HopSkipJump** | [![RF Notebook](https://img.shields.io/badge/RF%20Notebook-493765?style=for-the-badge&logo=jupyter&logoColor=white)](03_Individual_Attacks/Copy_of_GP2_model_RF_HopSkipJump.ipynb) | [![SVM Notebook](https://img.shields.io/badge/SVM%20Notebook-493765?style=for-the-badge&logo=jupyter&logoColor=white)](03_Individual_Attacks/Copy_of_GP2_HopSkip_SVM_union.ipynb) |
+| **ZOO** | [![RF Notebook](https://img.shields.io/badge/RF%20Notebook-493765?style=for-the-badge&logo=jupyter&logoColor=white)](03_Individual_Attacks/Copy_of_GP2_model_RF_ZOO.ipynb) | [![SVM Notebook](https://img.shields.io/badge/SVM%20Notebook-493765?style=for-the-badge&logo=jupyter&logoColor=white)](03_Individual_Attacks/Copy_of_GP2_ZOO_SVM_union.ipynb) |
+| **Combined** | [![RF Notebook](https://img.shields.io/badge/RF%20Notebook-8554B5?style=for-the-badge&logo=jupyter&logoColor=white)](04_Combined_Attacks/GP2_RF_combined_union.ipynb) | [![SVM Notebook](https://img.shields.io/badge/SVM%20Notebook-8554B5?style=for-the-badge&logo=jupyter&logoColor=white)](04_Combined_Attacks/GP2_SVM_combined_union.ipynb) |
 
 ![Section divider](assets/cyber-divider.svg)
 
