@@ -68,17 +68,27 @@ This graduation project investigates the robustness of machine-learning intrusio
 ## Environment and requirements
 All notebooks were run in **Google Colab** (CPU runtime, no GPU) with Google Drive mounted. The versions below are the ones reported in the project report (Chapter 5, experimental setup):
 
-| Component | Version |
-| --- | --- |
-| **Python** | `3.13` |
-| **scikit-learn** | `1.6.1` |
-| **Adversarial Robustness Toolbox (ART)** | `1.20.1` |
-| **pandas** | `2.2.3` |
-| **NumPy** | `2.1.3` |
-| **Matplotlib** | `3.10.0` |
-| **Seaborn** | `0.13.2` |
-| **TensorFlow** | version preinstalled in Google Colab (used only for the FGSM surrogate network) |
-| **joblib** | version preinstalled in Google Colab |
+### System dependencies
+
+![Python](https://img.shields.io/badge/Python-66518D?style=flat-square&logo=python&logoColor=white)  `3.13`
+
+![scikit-learn](https://img.shields.io/badge/scikit--learn-66518D?style=flat-square&logo=python&logoColor=white)  `1.6.1`
+
+![Adversarial Robustness Toolbox (ART)](https://img.shields.io/badge/Adversarial%20Robustness%20Toolbox%20(ART)-66518D?style=flat-square&logo=python&logoColor=white)  `1.20.1`
+
+![pandas](https://img.shields.io/badge/pandas-66518D?style=flat-square&logo=python&logoColor=white)  `2.2.3`
+
+![NumPy](https://img.shields.io/badge/NumPy-66518D?style=flat-square&logo=python&logoColor=white)  `2.1.3`
+
+![Matplotlib](https://img.shields.io/badge/Matplotlib-66518D?style=flat-square&logo=python&logoColor=white)  `3.10.0`
+
+![Seaborn](https://img.shields.io/badge/Seaborn-66518D?style=flat-square&logo=python&logoColor=white)  `0.13.2`
+
+**TensorFlow**  
+version preinstalled in Google Colab (used only for the FGSM surrogate network)
+
+**joblib**  
+version preinstalled in Google Colab
 
 [![requirements.txt](https://img.shields.io/badge/requirements.txt-66518D?style=for-the-badge&logo=python&logoColor=white)](requirements.txt)
 
