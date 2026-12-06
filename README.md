@@ -45,28 +45,22 @@ This graduation project investigates the robustness of machine-learning intrusio
 
 ### Experiment matrix
 
-**FGSM**
-
+**FGSM**  
 [![RF Notebook](assets/card-rf-exp.svg)](03_Individual_Attacks/Copy_of_GP2_FGSM_RF_union.ipynb) [![SVM Notebook](assets/card-svm-exp.svg)](03_Individual_Attacks/Copy_of_GP2_FGSM_SVM_union.ipynb)
 
-**MIM**
-
+**MIM**  
 [![RF Notebook](assets/card-rf-exp.svg)](03_Individual_Attacks/Copy_of_GP2_attack_MIM_RF.ipynb) [![SVM Notebook](assets/card-svm-exp.svg)](03_Individual_Attacks/Copy_of_GP2_attack_MIM_SVM.ipynb)
 
-**JSMA**
-
+**JSMA**  
 [![RF Notebook](assets/card-rf-exp.svg)](03_Individual_Attacks/Copy_of_GP2_attack_JSMA_RF.ipynb) [![SVM Notebook](assets/card-svm-exp.svg)](03_Individual_Attacks/Copy_of_GP2_attack_JSMA_SVM.ipynb)
 
-**HopSkipJump**
-
+**HopSkipJump**  
 [![RF Notebook](assets/card-rf-exp.svg)](03_Individual_Attacks/Copy_of_GP2_model_RF_HopSkipJump.ipynb) [![SVM Notebook](assets/card-svm-exp.svg)](03_Individual_Attacks/Copy_of_GP2_HopSkip_SVM_union.ipynb)
 
-**ZOO**
-
+**ZOO**  
 [![RF Notebook](assets/card-rf-exp.svg)](03_Individual_Attacks/Copy_of_GP2_model_RF_ZOO.ipynb) [![SVM Notebook](assets/card-svm-exp.svg)](03_Individual_Attacks/Copy_of_GP2_ZOO_SVM_union.ipynb)
 
-**Combined**
-
+**Combined**  
 [![RF Notebook](assets/card-rf-union.svg)](04_Combined_Attacks/GP2_RF_combined_union.ipynb) [![SVM Notebook](assets/card-svm-union.svg)](04_Combined_Attacks/GP2_SVM_combined_union.ipynb)
 
 ![Section divider](assets/cyber-divider.svg)
@@ -76,15 +70,17 @@ All notebooks were run in **Google Colab** (CPU runtime, no GPU) with Google Dri
 
 | Component | Version |
 | --- | --- |
-| Python | 3.13 |
-| scikit-learn | 1.6.1 |
-| Adversarial Robustness Toolbox (ART) | 1.20.1 |
-| pandas | 2.2.3 |
-| NumPy | 2.1.3 |
-| Matplotlib | 3.10.0 |
-| Seaborn | 0.13.2 |
-| TensorFlow | version preinstalled in Google Colab (used only for the FGSM surrogate network) |
-| joblib | version preinstalled in Google Colab |
+| **Python** | `3.13` |
+| **scikit-learn** | `1.6.1` |
+| **Adversarial Robustness Toolbox (ART)** | `1.20.1` |
+| **pandas** | `2.2.3` |
+| **NumPy** | `2.1.3` |
+| **Matplotlib** | `3.10.0` |
+| **Seaborn** | `0.13.2` |
+| **TensorFlow** | version preinstalled in Google Colab (used only for the FGSM surrogate network) |
+| **joblib** | version preinstalled in Google Colab |
+
+[![requirements.txt](https://img.shields.io/badge/requirements.txt-66518D?style=for-the-badge&logo=python&logoColor=white)](requirements.txt)
 
 Most packages are already available in Colab. ART is installed by the notebooks that need it. To install the pinned versions manually, run in a notebook cell:
 
@@ -92,12 +88,16 @@ Most packages are already available in Colab. ART is installed by the notebooks 
 %pip install -r requirements.txt
 ```
 
+![Section divider](assets/cyber-divider.svg)
+
 ## Running the baseline
 1. Open the preprocessing notebook in Google Colab and connect your authorized Google Drive.
 2. Place the original dataset archives in MyDrive, using the filenames expected by the notebook. The dataset is not included in this repository.
 3. Run the preprocessing notebook to create the 5% sample and stratified 70/30 split in `GP2 Workspace/sample_data`. The notebook uses seed 42.
 4. Open and run each baseline notebook using the generated sample and split files. Keep the same split for comparisons.
 5. Review the saved evaluation metrics and baseline results CSV.
+
+![Section divider](assets/cyber-divider.svg)
 
 ## Running the attack experiments
 Run the baseline notebooks for RF and SVM first. Each baseline notebook saves the trained model (`<MODEL>_baseline.joblib`) and `baseline_results.csv` in `GP2 Workspace/model_results`. The attack notebooks load these files, so the same trained models and the same test split are used in every experiment.
@@ -124,6 +124,8 @@ Each attack notebook:
 
 ## Methodology and evaluation
 Data preparation establishes a consistent dataset and split. The baseline notebooks implement feature preprocessing, classifier training and evaluation using accuracy, precision, recall and F1-score. These measurements provide the reference for the robustness analysis in the report.
+
+![Section divider](assets/cyber-divider.svg)
 
 ## Reproducibility and scope
 The original notebook contents and saved outputs are preserved. All experiments use a fixed random seed (42), one saved train/test split and the same 300 test records for every attack, so the results can be reproduced by running the notebooks in the order above. The numbers reported in the project report (Chapter 6) come from these notebooks. Consult the project report for the full methodology and the discussion of the results.
