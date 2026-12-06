@@ -1,4 +1,13 @@
+![Animated project banner](assets/banner.svg)
+
 # The Impact of Combining Evasion Attacks on AI-Driven Intrusion Detection Systems in IoT Environments
+
+
+![Python](https://img.shields.io/badge/Python-66518d?style=flat-square) ![Google Colab](https://img.shields.io/badge/Google%20Colab-66518d?style=flat-square) ![Machine Learning](https://img.shields.io/badge/Machine%20Learning-66518d?style=flat-square) ![IoT](https://img.shields.io/badge/IoT-66518d?style=flat-square)
+
+**Contents:** [Overview](#project-overview) · [Structure](#repository-structure) · [Requirements](#environment-and-requirements) · [Workflow](#running-the-baseline) · [Evaluation](#methodology-and-evaluation)
+
+---
 
 ## Project overview
 This graduation project investigates the robustness of machine-learning intrusion detection systems (IDS) in IoT environments. This repository contains data preparation, baseline classification, individual experiment and combined experiment notebooks. The baseline provides a reference for interpreting the robustness experiments discussed in the project report.
