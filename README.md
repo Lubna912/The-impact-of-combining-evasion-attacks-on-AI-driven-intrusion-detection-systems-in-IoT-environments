@@ -3,9 +3,9 @@
 # The Impact of Combining Evasion Attacks on AI-Driven Intrusion Detection Systems in IoT Environments
 
 
-![Python](https://img.shields.io/badge/Python-66518d?style=flat-square) ![Google Colab](https://img.shields.io/badge/Google%20Colab-66518d?style=flat-square) ![Machine Learning](https://img.shields.io/badge/Machine%20Learning-66518d?style=flat-square) ![IoT](https://img.shields.io/badge/IoT-66518d?style=flat-square)
+![Python](https://img.shields.io/badge/Python-66518d?style=flat) ![Google Colab](https://img.shields.io/badge/Google%20Colab-66518d?style=flat) ![Machine Learning](https://img.shields.io/badge/Machine%20Learning-66518d?style=flat) ![IoT](https://img.shields.io/badge/IoT-66518d?style=flat)
 
-**Contents:** [Overview](#project-overview) · [Structure](#repository-structure) · [Requirements](#environment-and-requirements) · [Workflow](#running-the-baseline) · [Attacks](#running-the-attack-experiments) · [Evaluation](#methodology-and-evaluation) · [Notebooks](#notebook-index)
+**Contents:** [![Overview](assets/nav-overview.svg)](#project-overview) · [![Structure](assets/nav-structure.svg)](#repository-structure) · [![Requirements](assets/nav-requirements.svg)](#environment-and-requirements) · [![Workflow](assets/nav-workflow.svg)](#running-the-baseline) · [![Attacks](assets/nav-attacks.svg)](#running-the-attack-experiments) · [![Evaluation](assets/nav-evaluation.svg)](#methodology-and-evaluation) · [![Notebooks](assets/nav-notebooks.svg)](#notebook-index)
 
 ---
 
@@ -15,8 +15,6 @@ This graduation project investigates the robustness of machine-learning intrusio
 ## Project workflow
 
 ![Animated project workflow: 5 models, 5 attack types, 18 notebooks](assets/project-workflow.svg)
-
-![Section divider](assets/cyber-divider.svg)
 
 ## Repository structure
 - `01_Preprocessing/GP2_rebuild_sample.ipynb` — dataset sampling and stratified train/test split.
@@ -29,19 +27,21 @@ This graduation project investigates the robustness of machine-learning intrusio
 - `03_Individual_Attacks/` — ten notebooks covering the five individual experiments for RF and SVM (FGSM, MIM, JSMA, HopSkipJump and ZOO).
 - `04_Combined_Attacks/` — `GP2_RF_combined_union.ipynb` and `GP2_SVM_combined_union.ipynb`.
 
+![Section divider](assets/cyber-divider.svg)
+
 ## Notebook index
 
-### Baseline models
+### Data Preparation
 
-[![Preprocessing](assets/card-prep.svg)](01_Preprocessing/GP2_rebuild_sample.ipynb)
+[![GP2_rebuild_sample.ipynb](assets/card-prep.svg)](01_Preprocessing/GP2_rebuild_sample.ipynb)
+
+### Baseline models
 
 [![RF](assets/card-rf.svg)](02_Baseline_Models/GP2_model_RF.ipynb) [![DT](assets/card-dt.svg)](02_Baseline_Models/GP2_model_DT.ipynb)
 
 [![SVM](assets/card-svm.svg)](02_Baseline_Models/GP2_model_SVM.ipynb) [![LR](assets/card-lr.svg)](02_Baseline_Models/GP2_model_LR.ipynb)
 
 [![NB](assets/card-nb.svg)](02_Baseline_Models/GP2_model_NB.ipynb)
-
-![Section divider](assets/cyber-divider.svg)
 
 ### Experiment matrix
 
@@ -80,8 +80,6 @@ Most packages are already available in Colab. ART is installed by the notebooks 
 %pip install -r requirements.txt
 ```
 
-![Section divider](assets/cyber-divider.svg)
-
 ## Running the baseline
 1. Open the preprocessing notebook in Google Colab and connect your authorized Google Drive.
 2. Place the original dataset archives in MyDrive, using the filenames expected by the notebook. The dataset is not included in this repository.
@@ -104,17 +102,15 @@ Each attack notebook:
 
 | Attack | How it works in this project | Library |
 | --- | --- | --- |
-| **FGSM** | One-step gradient attack. RF and SVM have no gradients, so the gradients come from a surrogate neural network (128-64 hidden units, TensorFlow), with epsilon = 0.1. It runs on the full test set and the results for the 300 common records are then selected. | ![TensorFlow](https://img.shields.io/badge/TensorFlow-66518D?style=flat-square) |
-| **MIM** | Iterative gradient attack with momentum. Gradients are estimated by finite differences on the target model's predicted probabilities (no surrogate model). | ![NumPy](https://img.shields.io/badge/NumPy-66518D?style=flat-square) |
-| **JSMA (variant)** | Changes the most influential features one at a time until the record is misclassified (untargeted). Feature influence is estimated by finite differences on the predicted probabilities. | ![NumPy](https://img.shields.io/badge/NumPy-66518D?style=flat-square) |
-| **HopSkipJump** | Decision-based black-box attack that only uses the model's predicted labels. | ![ART](https://img.shields.io/badge/ART-66518D?style=flat-square) |
-| **ZOO** | Zeroth-order black-box attack that estimates gradients from model queries. | ![ART](https://img.shields.io/badge/ART-66518D?style=flat-square) |
+| **FGSM** | One-step gradient attack. RF and SVM have no gradients, so the gradients come from a surrogate neural network (128-64 hidden units, TensorFlow), with epsilon = 0.1. It runs on the full test set and the results for the 300 common records are then selected. | ![TensorFlow](https://img.shields.io/badge/TensorFlow-66518D?style=flat) |
+| **MIM** | Iterative gradient attack with momentum. Gradients are estimated by finite differences on the target model's predicted probabilities (no surrogate model). | ![NumPy](https://img.shields.io/badge/NumPy-66518D?style=flat) |
+| **JSMA (variant)** | Changes the most influential features one at a time until the record is misclassified (untargeted). Feature influence is estimated by finite differences on the predicted probabilities. | ![NumPy](https://img.shields.io/badge/NumPy-66518D?style=flat) |
+| **HopSkipJump** | Decision-based black-box attack that only uses the model's predicted labels. | ![ART](https://img.shields.io/badge/ART-66518D?style=flat) |
+| **ZOO** | Zeroth-order black-box attack that estimates gradients from model queries. | ![ART](https://img.shields.io/badge/ART-66518D?style=flat) |
 
 **Combined (Union) attack.** After all five attack notebooks for a model have been run, open the notebook in `04_Combined_Attacks/`, set `MODEL_NAME` (`RF` or `SVM`) and run all cells. A record counts as fooled if **any** of the five attacks changes its prediction; the model is robust on a record only if it survives all five attacks. The notebook reports the Union accuracy and attack success rate and compares them with the strongest single attack.
 
-**Recommended run order:** preprocessing -> baseline (RF and SVM) -> the five attack notebooks for each model -> combined (Union) notebook for each model.
-
-![Section divider](assets/cyber-divider.svg)
+![Recommended run order: preprocessing -> baseline (RF and SVM) -> the five attack notebooks for each model -> combined (Union) notebook for each model.](assets/run-order.svg)
 
 ## Methodology and evaluation
 Data preparation establishes a consistent dataset and split. The baseline notebooks implement feature preprocessing, classifier training and evaluation using accuracy, precision, recall and F1-score. These measurements provide the reference for the robustness analysis in the report.
@@ -127,7 +123,7 @@ Data preparation establishes a consistent dataset and split. The baseline notebo
 
 Source: saved outputs of the [RF combined notebook](04_Combined_Attacks/GP2_RF_combined_union.ipynb) and [SVM combined notebook](04_Combined_Attacks/GP2_SVM_combined_union.ipynb).
 
-![Section divider](assets/cyber-divider.svg)
-
 ## Reproducibility and scope
-The original notebook contents and saved outputs are preserved. All experiments use a fixed random seed (42), one saved train/test split and the same 300 test records for every attack, so the results can be reproduced by running the notebooks in the order above. The numbers reported in the project report (Chapter 6) come from these notebooks. Consult the project report for the full methodology and the discussion of the results.
+![The original notebook contents and saved outputs are preserved. All experiments use a fixed random seed (42), one saved train/test split and the same 300 test records for every attack, so the results can be reproduced by running the notebooks in the order above. The numbers reported in the project report (Chapter 6) come from these notebooks. Consult the project report for the full methodology and the discussion of the results.](assets/reproducibility.svg)
+
+![IoT Security Research — Graduation Research Project](assets/closing-card.svg)
