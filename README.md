@@ -74,8 +74,6 @@ This graduation project investigates the robustness of machine-learning intrusio
 ## Environment and requirements
 All notebooks were run in **Google Colab** (CPU runtime, no GPU) with Google Drive mounted. The versions below are the ones reported in the project report (Chapter 5, experimental setup):
 
-![Animated dependency overview](assets/dependency-scan.svg)
-
 | Component | Version |
 | --- | --- |
 | Python | 3.13 |
